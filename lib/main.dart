@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-// ---------------------------------------------------------------------------
-// 1. CONFIG SUPABASE
-// Ces deux valeurs viennent de : Dashboard Supabase > Project Settings > API
-// ---------------------------------------------------------------------------
 const String supabaseUrl = 'https://ebjjqyqzlgehlogwmwkh.supabase.co';
 const String supabaseKey = 'sb_publishable_04iP40eSFE06DrFpmBiVAA_xfD9oYn5';
 const String table = 'shopping_items';
@@ -194,10 +190,8 @@ class _HomePageState extends State<HomePage> {
     final demanderSuppression = await Navigator.push<bool>(
       context,
       MaterialPageRoute(
-        builder: (context) => SummaryPage(
-          totalItems: items.length,
-          boughtItems: boughtCount(),
-        ),
+        builder: (context) =>
+            SummaryPage(totalItems: items.length, boughtItems: boughtCount()),
       ),
     );
     if (!mounted) return;
@@ -366,10 +360,7 @@ class _HomePageState extends State<HomePage> {
                             ),
                             onTap: () => toggleBought(item),
                             trailing: IconButton(
-                              icon: const Icon(
-                                Icons.delete,
-                                color: Colors.red,
-                              ),
+                              icon: const Icon(Icons.delete, color: Colors.red),
                               onPressed: () => supprimerItem(item),
                             ),
                           ),
@@ -555,7 +546,10 @@ class SummaryPage extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       "Articles restants : $remainingItems",
-                      style: const TextStyle(fontSize: 18, color: Colors.orange),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        color: Colors.orange,
+                      ),
                     ),
                   ],
                 ),
